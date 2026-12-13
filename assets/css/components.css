@@ -1518,6 +1518,36 @@
   height: 736px;
 }
 
+/* Variante Eating Disorder (Node 5213:533): 896 hoch, Inhalt vertikal mittig, mit Untertitel, Bild 837 × 780 */
+.monster-characteristic--ed {
+  align-items: center;
+  min-height: 896px;
+}
+
+.monster-characteristic--ed .monster-characteristic__title {
+  width: 342px;
+  height: 143px;
+}
+
+.monster-characteristic--ed .monster-characteristic__monster {
+  top: 57px;
+  left: 53px;
+}
+
+.monster-characteristic--ed .monster-characteristic__subtitle {
+  top: 45px;
+  left: 118px;
+}
+
+.monster-characteristic--ed .monster-characteristic__text {
+  margin-top: 50px;
+}
+
+.monster-characteristic--ed .monster-characteristic__image {
+  width: 837px;
+  height: 780px;
+}
+
 /*** Monster Profile ***/
 /* Design: Figma „profile part“ der Monster-Seiten, Depression (Node 5213:396) */
 
@@ -1542,7 +1572,8 @@
   padding-bottom: 86px;
 }
 
-.monster-profile--anxiety {
+.monster-profile--anxiety,
+.monster-profile--ed {
   min-height: 647px;
 }
 
