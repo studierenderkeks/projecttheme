@@ -1548,6 +1548,42 @@
   height: 780px;
 }
 
+/* Variante OCD (Node 5213:459): 924 hoch, Bild 870 × 756 vertikal mittig, mit Untertitel.
+   Die Textspalte steht in Figma fest 14 px unter dem oberen Abstand (ihr erster Block ragt dort über seinen Rahmen) */
+.monster-characteristic--ocd {
+  align-items: center;
+  min-height: 924px;
+}
+
+.monster-characteristic--ocd .monster-characteristic__copy {
+  align-self: flex-start;
+  margin-top: 14px;
+}
+
+.monster-characteristic--ocd .monster-characteristic__title {
+  width: 402px;
+  height: 157px;
+}
+
+.monster-characteristic--ocd .monster-characteristic__monster {
+  top: 54px;
+  left: 113px;
+}
+
+.monster-characteristic--ocd .monster-characteristic__subtitle {
+  top: 128px;
+  left: 0;
+}
+
+.monster-characteristic--ocd .monster-characteristic__text {
+  margin-top: 50px;
+}
+
+.monster-characteristic--ocd .monster-characteristic__image {
+  width: 870px;
+  height: 756px;
+}
+
 /*** Monster Profile ***/
 /* Design: Figma „profile part“ der Monster-Seiten, Depression (Node 5213:396) */
 
@@ -1575,6 +1611,21 @@
 .monster-profile--anxiety,
 .monster-profile--ed {
   min-height: 647px;
+}
+
+/* OCD: Inhalt nicht mittig, sondern 27,5 px unter der Oberkante; Box 980 breit; Sterne etwas versetzt */
+.monster-profile--ocd {
+  align-items: flex-start;
+  min-height: 647px;
+}
+
+.monster-profile--ocd .monster-profile__inner {
+  padding: 27.5px 410px 0 50px;
+}
+
+.monster-profile--ocd .monster-profile__deko {
+  top: -56px;
+  right: 55px;
 }
 
 .monster-profile__title {
