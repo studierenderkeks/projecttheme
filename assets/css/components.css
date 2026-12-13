@@ -55,9 +55,13 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  width: 340px !important;
-  height: 300px !important;
-  aspect-ratio: 340 / 300 !important;
+  box-sizing: border-box;
+  width: 340px;
+  height: 300px;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: 340 / 300;
+  overflow: hidden;
   border: 0;
   border-radius: 50%;
   background: #393e46;
@@ -198,8 +202,8 @@
   .visit-village__button {
     right: 4vw;
     top: 62%;
-    width: 340px !important;
-    height: 300px !important;
+    width: 340px;
+    height: 300px;
   }
 
   .visit-village__about {
@@ -236,8 +240,8 @@
   .visit-village__button {
     right: 3vw;
     top: 66%;
-    width: 340px !important;
-    height: 300px !important;
+    width: 340px;
+    height: 300px;
   }
 
   .visit-village__about {
