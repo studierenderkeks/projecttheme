@@ -3,3 +3,50 @@
  *
  * Add page-specific theme styles here.
  */
+
+/*
+ * 404-Seite „under construction“ (Figma: desktop - 404)
+ */
+.error-404 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 1180px;
+  padding: 100px 0;
+  text-align: center;
+}
+
+.error-404__title {
+  margin: 0;
+  font-family: var(--theme-font-heading);
+  font-size: var(--theme-fs-hero);
+  font-weight: 400;
+  line-height: var(--theme-lh-heading);
+  letter-spacing: -0.03em; /* Figma: -2.16px bei 72px */
+  color: var(--theme-color-text);
+}
+
+.error-404__subtitle {
+  margin: 20px 0 0;
+  font-family: var(--theme-font-heading-2);
+  font-size: var(--theme-fs-page);
+  font-weight: 700;
+  line-height: var(--theme-lh-heading);
+  letter-spacing: -0.02em; /* Figma: -0.96px bei 48px */
+  color: var(--theme-color-text);
+}
+
+.error-404__illustration {
+  width: 1196px;
+  max-width: 100%;
+  aspect-ratio: 1196 / 653;
+  overflow: hidden;
+}
+
+.error-404__illustration img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%; /* Bildausschnitt wie in Figma */
+}
