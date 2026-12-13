@@ -17,4 +17,13 @@
   --theme-font-heading-2: "hello-bloomie-serif", serif;
   --theme-font-body: "ruddy", sans-serif;
   --theme-line-height-heading: 1.4;
+
+  /* Typo-Skala aus Figma (Text-Styles „Title Hero“ … „Body Base“) */
+  --theme-fs-hero: 72px;       /* Title Hero / Font Special */
+  --theme-fs-page: 48px;       /* Title Page / Font Special Small */
+  --theme-fs-heading: 24px;    /* Heading */
+  --theme-fs-subheading: 20px; /* Subheading */
+  --theme-fs-body: 16px;       /* Body Base / Body Strong */
+  --theme-lh-heading: 1.2;     /* Title / Heading */
+  --theme-lh-body: 1.5;        /* Body Base */
 }

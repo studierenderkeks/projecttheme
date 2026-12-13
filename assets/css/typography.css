@@ -12,43 +12,44 @@ body {
   body {
   color: var(--theme-color-text);
   font-family: var(--theme-font-body);
-  font-size: 16px;
+  font-size: var(--theme-fs-body);
+  line-height: var(--theme-lh-body);
   }
 
 h1 {
   font-family: var(--theme-font-heading);
   color: var(--theme-color-text);
-  font-weight: 72px;
+  font-size: var(--theme-fs-hero);
   line-height: var(--theme-line-height-heading);
 }
 h2 {
   font-family: var(--theme-font-heading);
   color: var(--theme-color-text);
-  font-weight: 48px;
+  font-size: var(--theme-fs-page);
   line-height: var(--theme-line-height-heading);
 }
 h3 {
   font-family: var(--theme-font-heading-2);
   color: var(--theme-color-text);
-  font-weight: 72px;
+  font-size: var(--theme-fs-hero);
   line-height: var(--theme-line-height-heading);
 }
 h4 {
   font-family: var(--theme-font-heading-2);
   color: var(--theme-color-text);
-  font-weight: 48px;
+  font-size: var(--theme-fs-page);
   line-height: var(--theme-line-height-heading);
 }
 h5 {
   font-family: var(--theme-font-heading-2);
   color: var(--theme-color-text);
-  font-weight: 20px;
+  font-size: var(--theme-fs-subheading);
   line-height: var(--theme-line-height-heading);
 }
 h6 {
   font-family: var(--theme-font-heading-2);
   color: var(--theme-color-text);
-  font-weight: 16px;
+  font-size: var(--theme-fs-body);
   line-height: var(--theme-line-height-heading);
 }
 
