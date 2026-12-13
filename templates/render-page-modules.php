@@ -77,6 +77,33 @@ while (have_rows('page_modules')) : the_row();
 
     case 'google_map':
       get_template_part('template-parts/flex/layout', 'google-map'); break;
+
+    case 'visit_village':
+      get_template_part('template-parts/flex/layout', 'visit-village'); break;
+
+    case 'meet_monsters':
+      get_template_part('template-parts/flex/layout', 'meet-monsters'); break;
+
+    case 'box_both':
+      get_template_part('template-parts/flex/layout', 'box-both'); break;
+
+    case 'questions_box':
+      get_template_part('template-parts/flex/layout', 'questions-box'); break;
+
+    case 'about_monster_box':
+      get_template_part('template-parts/flex/layout', 'about-monster-box'); break;
+
+    case 'project_highlight':
+      get_template_part('template-parts/flex/layout', 'project-highlight'); break;
+
+    case 'characteristic_depression':
+      get_template_part('template-parts/flex/layout', 'characteristic-depression'); break;
+
+    case 'profile_depression':
+      get_template_part('template-parts/flex/layout', 'profile-depression'); break;
+
+    case 'footer':
+      get_template_part('template-parts/flex/layout', 'footer'); break;
   }
 
   if (function_exists('section_close')) {

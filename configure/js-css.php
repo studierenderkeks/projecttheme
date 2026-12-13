@@ -57,6 +57,11 @@ function projecttheme_enqueue_assets() {
 	);
 
 	wp_enqueue_script( 'projecttheme-main' );
+
+	wp_add_inline_style(
+		'projecttheme-theme',
+		'.visit-village__button { box-sizing: border-box !important; width: 340px !important; height: 300px !important; aspect-ratio: 340 / 300 !important; max-width: none !important; max-height: none !important; overflow: hidden !important; }'
+	);
 }
 add_action( 'wp_enqueue_scripts', 'projecttheme_enqueue_assets', 10 );
 
