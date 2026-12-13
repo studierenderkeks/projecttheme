@@ -101,9 +101,6 @@ while (have_rows('page_modules')) : the_row();
 
     case 'profile_depression':
       get_template_part('template-parts/flex/layout', 'profile-depression'); break;
-
-    case 'footer':
-      get_template_part('template-parts/flex/layout', 'footer'); break;
   }
 
   if (function_exists('section_close')) {
