@@ -1,14 +1,15 @@
 /*
  * Footer
- * Globaler Footer für alle Seiten, Design: Figma „footer“ (Node 5169:362)
+ * Globaler Footer für alle Seiten, Design: Figma „footer“ der Unterseiten (Node 5213:353)
  */
 .site-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  min-height: 417px;
+  min-height: 488px;
   margin: 0;
+  padding-right: 100px;
   background-color: var(--theme-color-primary);
   color: var(--theme-color-text);
   font-family: var(--theme-font-body);

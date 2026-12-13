@@ -3,7 +3,7 @@
 <?php
 /**
  * Globaler Footer für alle Seiten.
- * Design: Figma „footer“ (Node 5169:362)
+ * Design: Figma „footer“ der Unterseiten (Node 5213:353)
  */
 
 $support_numbers = [
