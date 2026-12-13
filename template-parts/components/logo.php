@@ -2,17 +2,12 @@
 /**
  * Site logo component.
  *
+ * Das Logo wird per CSS-Maske (assets/css/header.css) aus assets/images/logo.svg
+ * gezeichnet, damit sich seine Farbe beim Hover ändern kann.
  */
 
-$logo_url  = get_template_directory_uri() . '/assets/images/logo.svg';
 $site_name = get_bloginfo( 'name' );
 ?>
-  <a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( $site_name ); ?>">
-    <img
-      class="site-logo"
-      src="<?php echo esc_url( $logo_url ); ?>"
-      alt="<?php echo esc_attr( $site_name ); ?>"
-      width="283"
-      height="57"
-    >
+  <a class="site-logo-link" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home" aria-label="<?php echo esc_attr( $site_name ); ?>">
+    <span class="site-logo" aria-hidden="true"></span>
   </a>

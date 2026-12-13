@@ -18,7 +18,8 @@ header {
 @media (min-width: 767px) {
   header {
     position: relative;
-  padding: 2rem 3rem;
+    min-height: 148px;
+    padding: 0 40px;
   }
 }
 
@@ -26,14 +27,28 @@ header {
   margin: 0;
 }
 
+/* Logo als CSS-Maske, damit die Farbe beim Hover wechseln kann */
+.site-logo-link {
+  display: block;
+}
+
 .site-logo {
   display: block;
   width: min(100%, 180px);
-  height: auto;
+  aspect-ratio: 365 / 115;
+  background-color: var(--theme-color-text);
+  -webkit-mask: url("../images/logo.svg") no-repeat center / contain;
+  mask: url("../images/logo.svg") no-repeat center / contain;
+  transition: var(--theme-transition);
+}
+
+.site-logo-link:hover .site-logo,
+.site-logo-link:focus-visible .site-logo {
+  background-color: var(--theme-color-highlight);
 }
 
 @media (min-width: 767px) {
   .site-logo {
-    width: min(100%, 283px);
+    width: 364px;
   }
 }

@@ -11,6 +11,7 @@
   --theme-color-accent-2: #3F382E;
   --theme-color-accent-3: #4E535C;
   --theme-color-text: #FFFFFF;
+  --theme-color-highlight: #E6DBC9; /* Hover-Farbe aus Figma (Header, Buttons) */
   --theme-transition: all 0.3s ease-in-out;
 
   --theme-font-heading: "dark-london", sans-serif;
