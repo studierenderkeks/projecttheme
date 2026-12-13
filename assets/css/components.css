@@ -786,14 +786,12 @@
 }
 
 /*** Box Both — Box Beide ***/
+/* Design: Figma „box beide“ (Node 5169:321) */
 
 .box-both {
   display: flex;
   width: 100vw;
   height: 445px;
-  justify-content: space-between;
-  align-items: center;
-  align-self: stretch;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
   overflow: hidden;
@@ -805,25 +803,25 @@
   height: 445px;
   min-width: 0;
   overflow: hidden;
+  color: var(--theme-color-text);
 }
 
 .box-both__help {
   flex: 725 1 725px;
-  background: #393E46;
-  color: #FFFFFF;
+  background-color: var(--theme-color-secondary);
 }
 
 .box-both__diary {
   flex: 715 1 715px;
-  background: #4E535C;
-  color: #FFFFFF;
+  background-color: var(--theme-color-accent-3);
 }
 
+/* Linke Box: Titel „i may / need help“ und Button */
 .box-both__help-copy {
   position: absolute;
   z-index: 2;
+  top: 116px;
   left: 40px;
-  top: 116.05px;
   width: 361px;
   height: 213px;
 }
@@ -832,57 +830,55 @@
   position: relative;
   width: 280px;
   height: 112px;
-  margin: 0;
-  line-height: 1;
+  margin: 0 0 0 40.5px;
+  color: var(--theme-color-text);
 }
 
 .box-both__help-line {
   position: absolute;
   display: block;
   white-space: nowrap;
-  text-transform: lowercase;
 }
 
 .box-both__help-line--first {
-  left: 40.5px;
   top: 0;
-  width: 124.892px;
+  left: 0;
   font-family: var(--theme-font-heading-2);
-  font-size: 48px;
+  font-size: var(--theme-fs-page);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.96px;
-  color: #FFFFFF;
+  line-height: var(--theme-lh-heading);
+  letter-spacing: -0.02em; /* Figma: -0.96px bei 48px */
 }
 
+/* „need“: Zeile mit 72px-Zeilenhöhe wie in Figma, das Wort selbst 48px – dadurch steht es tiefer */
 .box-both__help-line--second {
-  left: 51.34px;
   top: 25.89px;
-  width: 113.813px;
+  left: 51.34px;
   font-family: var(--theme-font-heading-2);
-  font-size: 48px;
+  font-size: var(--theme-fs-hero);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.96px;
-  color: #FFFFFF;
+  line-height: var(--theme-lh-heading);
+}
+
+.box-both__help-line--second span {
+  font-size: var(--theme-fs-page);
+  letter-spacing: -0.02em;
 }
 
 .box-both__help-line--third {
-  left: 174.24px;
   top: 43.95px;
-  width: 105.755px;
+  left: 174.24px;
   font-family: var(--theme-font-heading);
-  font-size: 48px;
+  font-size: var(--theme-fs-page);
   font-weight: 400;
-  line-height: 1.5;
-  text-decoration: none;
+  line-height: 1.3;
 }
 
 .box-both__help-image {
   position: absolute;
   z-index: 1;
-  left: 411px;
   top: 40px;
+  left: 411px;
   width: 254px;
   height: 365px;
   margin: 0;
@@ -895,39 +891,41 @@
   object-fit: cover;
 }
 
+/* Buttons */
 .box-both__button {
   display: inline-flex;
-  width: 300px;
-  height: 77px;
   align-items: center;
   justify-content: center;
-  border: 0;
+  width: 300px;
+  height: 77px;
   border-radius: 68.5px;
+  background-color: var(--theme-color-highlight);
+  color: var(--theme-color-primary);
   font-family: var(--theme-font-body);
-  font-size: 16px;
+  font-size: var(--theme-fs-body);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: var(--theme-lh-body);
   text-decoration: none;
+  transition: background-color 0.2s ease-out, color 0.2s ease-out;
+}
+
+.box-both__button:hover,
+.box-both__button:focus-visible {
+  background-color: var(--theme-color-background);
+  color: var(--theme-color-text);
 }
 
 .box-both__button--help {
   position: absolute;
-  left: 30.5px;
   bottom: 0;
-  background: #E6DBC9;
-  color: #222831;
+  left: 30.5px;
 }
 
-.box-both__button--help:hover,
-.box-both__button--help:focus-visible {
-  background: #F2EEE6;
-  color: #222831;
-}
-
+/* Rechte Box: Buch mit Sternen, Titel „a monster once said …“ und Button */
 .box-both__diary-image {
   position: absolute;
-  left: 50px;
   top: 135px;
+  left: 50px;
   width: 238px;
   height: 247px;
   margin: 0;
@@ -935,8 +933,8 @@
 
 .box-both__diary-copy {
   position: absolute;
-  left: 347px;
   top: 105.5px;
+  left: 347px;
   width: 328px;
   height: 234px;
 }
@@ -945,43 +943,35 @@
   position: relative;
   width: 328px;
   height: 116px;
+  margin: 0;
 }
 
 .box-both__diary-line {
   position: absolute;
   display: block;
-  height: 58px;
-  line-height: 1.2;
   white-space: nowrap;
+  color: var(--theme-color-text);
   font-family: var(--theme-font-heading-2);
-  font-size: 48px;
+  font-size: var(--theme-fs-page);
   font-weight: 700;
-  letter-spacing: -0.96px;
-  color: #FFFFFF;
+  line-height: var(--theme-lh-heading);
+  letter-spacing: -0.02em; /* Figma: -0.96px bei 48px */
 }
 
 .box-both__diary-line--first {
-  left: 91.57px;
   top: 0;
+  left: 91.57px;
 }
 
 .box-both__diary-line--second {
-  left: 0;
   top: 58px;
+  left: 0;
 }
 
 .box-both__button--diary {
   position: absolute;
-  left: 14px;
   bottom: 0;
-  background: #E6DBC9;
-  color: #222831;
-}
-
-.box-both__button--diary:hover,
-.box-both__button--diary:focus-visible {
-  background: #F2EEE6;
-  color: #222831;
+  left: 14px;
 }
 
 @media (max-width: 991px) {
@@ -1048,17 +1038,6 @@
     right: 0;
     left: auto;
   }
-}
-
-/*** Adjacent Module Spacing ***/
-
-.section.box_both {
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-}
-
-.box-both {
-  margin-top: 0;
 }
 
 /*** Questions Box ***/
