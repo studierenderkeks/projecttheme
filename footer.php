@@ -21,6 +21,7 @@ $information_links = [
   'monster diaries' => home_url( '/monster-diaries/' ),
   'help'            => home_url( '/get-help/' ),
   'impressum'       => home_url( '/impressum/' ),
+  'privacy policy'  => home_url( '/privacy-policy/' ),
 ];
 ?>
   <footer id="colophon" class="site-footer">
