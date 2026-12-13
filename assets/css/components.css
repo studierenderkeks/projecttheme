@@ -128,9 +128,9 @@
 .visit-village__about {
   position: relative;
   max-width: none;
-  width: 100%;
-  margin: 20px 0 0;
-  padding: 0 50px 205px; /* Figma: Modul ist 1805 px hoch, unter der Box bleiben 205 px */
+  width: min(1340px, calc(100% - 100px)); /* gleich breit wie die Questions Box */
+  margin: 20px auto 0;
+  padding: 0 0 205px; /* Figma: Modul ist 1805 px hoch, unter der Box bleiben 205 px */
 }
 
 .visit-village__about-title {
@@ -197,28 +197,28 @@
 .visit-village__deko--element-1 {
   width: 213px;
   height: 210px;
-  right: 451px;
+  right: 401px;
   top: -132px;
 }
 
 .visit-village__deko--milkyway {
   width: 206px;
   height: 193px;
-  right: 324px;
+  right: 274px;
   top: -65px;
 }
 
 .visit-village__deko--element-2 {
   width: 178px;
   height: 176px;
-  right: 301px;
+  right: 251px;
   top: 368px;
 }
 
 .visit-village__deko--star {
   width: 206px;
   height: 193px;
-  right: 91px;
+  right: 41px;
   bottom: 78px; /* Figma: -127px unter der Box; hier zählt das Padding unten (205px) mit */
 }
 
