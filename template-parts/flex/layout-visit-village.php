@@ -1,7 +1,9 @@
 <?php
 /**
  * Visit the Village
- * Felder: visit_village_image (image), visit_the_town (link)
+ * Felder: visit_village_image (image), visit_the_town (link), about_the_monsters_text (text),
+ *         deko_01_milkyway, deko_02_star, deko_element_01, deko_element_02 (image)
+ * Design: Figma „about monster box“ (Node 5169:292)
  */
 
 $image = get_sub_field('visit_village_image');
@@ -62,30 +64,37 @@ if (is_array($link)) {
   $link_url = $link;
 }
 
-$link_title = $link_title ?: __('Visit the village', 'projecttheme');
+$link_title = $link_title ?: __('visit the town', 'projecttheme');
 $link_rel = $link_target === '_blank' ? 'noopener noreferrer' : '';
 
 $about_title = __('about the monsters ...', 'projecttheme');
 $about_lead = __('Healing takes time, and asking for help is a courageous first step.', 'projecttheme');
-$about_body = trim((string) $about_text);
-$about_body = $about_body !== ''
-  ? $about_body
-  : __('Mental Monsters were created to educate people about mental illnesses. With each monster representing a mental illness, the mental monsters are for people to understand and for people to feel safe. Mental illnesses sometimes are hard to understand for people with no touchpoints to it and especially children who struggle with understanding someone else\'s thoughts and feelings. Through creating a character that impersonates the symptoms of an illness and describes how it feels in its own point of view, it helps relate to the thoughts and feelings with that specific disability/disorder better. The monsters also can be used as a showpiece in an educational aspect for teachers, therapists, psychologists or psychiatrists.', 'projecttheme');
+// Fließtext: eigener Text aus ACF oder die drei Absätze aus Figma
+$about_text = trim((string) $about_text);
+$about_paragraphs = $about_text !== ''
+  ? [$about_text]
+  : [
+    __('Mental Monsters were created to educate people about mental illnesses.', 'projecttheme'),
+    __('With each monster representing a mental illness, the mental monsters are for people to understand and for people to feel safe.', 'projecttheme'),
+    __('Mental illnesses sometimes are hard to understand for people with no touchpoints to it and especially children who struggle with understanding someone else\'s thoughts and feelings. Through creating a character that impersonates the symptoms of an illness and describes how it feels in its own point of view, it helps relate to the thoughts and feelings with that specific disability/disorder better. The monsters also can be used as a showpiece in an educational aspect for teachers, therapists, psychologists or psychiatrists.', 'projecttheme'),
+  ];
+
+$star_url = get_template_directory_uri() . '/assets/images/dekosterne-white-3.png';
 ?>
 
 <div class="visit-village">
   <?php if ($image_id || $image_url): ?>
-    <div class="visit-village__scene mb-4">
+    <div class="visit-village__scene">
       <figure class="visit-village__image mb-0">
         <?php if ($image_id): ?>
           <?php echo wp_get_attachment_image($image_id, 'full', false, [
-            'class'    => 'img-fluid w-100',
+            'class'    => 'visit-village__img',
             'loading'  => 'lazy',
             'decoding' => 'async',
             'alt'      => $image_alt,
           ]); ?>
         <?php else: ?>
-          <img class="img-fluid w-100" src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($image_alt); ?>" loading="lazy" decoding="async">
+          <img class="visit-village__img" src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($image_alt); ?>" loading="lazy" decoding="async">
         <?php endif; ?>
       </figure>
 
@@ -98,6 +107,9 @@ $about_body = $about_body !== ''
           <span class="visit-village__button-line visit-village__button-line--visit">visit</span>
           <span class="visit-village__button-line visit-village__button-line--the">the</span>
           <span class="visit-village__button-line visit-village__button-line--town">town</span>
+          <span class="visit-village__button-star" aria-hidden="true">
+            <img src="<?php echo esc_url($star_url); ?>" alt="" width="1640" height="2360" loading="lazy" decoding="async">
+          </span>
         </a>
       <?php endif; ?>
     </div>
@@ -148,7 +160,11 @@ $about_body = $about_body !== ''
 
     <div class="visit-village__about-box">
       <p class="visit-village__about-lead"><?php echo esc_html($about_lead); ?></p>
-      <p class="visit-village__about-body"><?php echo esc_html($about_body); ?></p>
+      <div class="visit-village__about-body">
+        <?php foreach ($about_paragraphs as $paragraph): ?>
+          <p><?php echo esc_html($paragraph); ?></p>
+        <?php endforeach; ?>
+      </div>
     </div>
   </section>
 </div>

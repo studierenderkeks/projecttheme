@@ -25,137 +25,157 @@
 
 
 /*** Visit Village ***/
+/* Design: Figma „about monster box“ (Node 5169:292) */
 
+/* Bildbereich „pic with button“: 1440 × 1212, skaliert mit der Fensterbreite, Bildausschnitt wie in Figma */
 .visit-village__scene {
   position: relative;
+  width: 100vw;
+  aspect-ratio: 1440 / 1212;
+  margin-right: calc(50% - 50vw);
+  margin-left: calc(50% - 50vw);
+  overflow: hidden;
 }
 
 .visit-village__image {
-  max-width: none;
-  width: 100vw;
-  margin-right: calc(50% - 50vw);
-  margin-left: calc(50% - 50vw);
+  position: absolute;
+  inset: 0;
+  margin: 0;
 }
 
-.visit-village__image img {
+.visit-village__img {
+  position: absolute;
+  top: -1.73%;
+  left: -6.61%;
   display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
+  width: 113.23%;
+  height: 92.64%;
+  max-width: none;
+  object-fit: cover;
 }
 
+/* Button „visit the town“: Ellipse 340 × 300 */
 .visit-village__button {
   position: absolute;
-  left: auto;
-  right: clamp(1rem, 10vw, 12rem);
-  top: 56%;
-  transform: translateY(-50%);
+  top: 35.48%;   /* Figma: 430px von 1212px */
+  right: 13.4%;  /* Figma: 193px von 1440px */
   z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  box-sizing: border-box;
+  display: block;
   width: 340px;
   height: 300px;
-  max-width: none;
-  max-height: none;
-  aspect-ratio: 340 / 300;
-  overflow: hidden;
-  border: 0;
   border-radius: 50%;
-  background: #393e46;
-  color: #fff;
-  padding: 12% 12%;
+  background-color: var(--theme-color-secondary);
+  color: var(--theme-color-text);
   text-decoration: none;
-  letter-spacing: 0;
-  text-align: center;
-  cursor: pointer;
-}
-
-.visit-village__button-line {
-  display: block;
-  color: #fff;
-  line-height: 0.9;
-  white-space: nowrap;
-}
-
-.visit-village__button-line--visit {
-  margin-left: 0;
-  font-family: var(--theme-font-heading);
-  font-size: clamp(2.4rem, 4vw, 4.5rem);
-  transform: rotate(-4deg);
-}
-
-.visit-village__button-line--the {
-  align-self: flex-end;
-  margin-right: 8%;
-  font-family: var(--theme-font-heading-2);
-  font-size: clamp(2.2rem, 3.8vw, 4.25rem);
-}
-
-.visit-village__button-line--town {
-  align-self: flex-end;
-  margin-right: 18%;
-  font-family: var(--theme-font-heading-2);
-  font-size: clamp(2.2rem, 3.8vw, 4.25rem);
+  transition: background-color 0.2s ease-out;
 }
 
 .visit-village__button:hover,
 .visit-village__button:focus-visible {
-  background: #222831;
-  color: #fff;
+  background-color: var(--theme-color-primary);
+  color: var(--theme-color-text);
 }
 
+.visit-village__button-line {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--theme-color-text);
+  font-size: var(--theme-fs-hero);
+  line-height: var(--theme-lh-heading);
+  letter-spacing: -0.03em; /* Figma: -2.16px bei 72px */
+  white-space: nowrap;
+}
+
+.visit-village__button-line--visit {
+  inset: 15.33% 24.41% 56% 9.12%;
+  font-family: var(--theme-font-heading);
+  font-weight: 400;
+}
+
+.visit-village__button-line--the {
+  inset: 37.67% 7.06% 33.67% 58.24%;
+  font-family: var(--theme-font-heading-2);
+  font-weight: 700;
+}
+
+.visit-village__button-line--town {
+  inset: 56.33% 15.29% 15% 31.47%;
+  font-family: var(--theme-font-heading-2);
+  font-weight: 700;
+}
+
+/* Kleiner Stern: Ausschnitt aus dem Sprite dekosterne-white-3.png, um 180° gedreht */
+.visit-village__button-star {
+  position: absolute;
+  top: 137px;
+  left: 12.06%;
+  right: 68.53%;
+  aspect-ratio: 368 / 371;
+  overflow: hidden;
+  transform: rotate(180deg);
+}
+
+.visit-village__button-star img {
+  position: absolute;
+  top: -226.42%;
+  left: -258.42%;
+  width: 445.65%;
+  height: 636.12%;
+  max-width: none;
+}
+
+/* Abschnitt „about the monsters“ */
 .visit-village__about {
   position: relative;
   max-width: none;
   width: 100vw;
-  margin-right: calc(50% - 50vw);
-  margin-left: calc(50% - 50vw);
-  margin-top: 100px;
-  padding: 0 clamp(1rem, 5vw, 3.2rem) clamp(1.5rem, 3.2vw, 2.8rem);
+  margin: 20px calc(50% - 50vw) 0;
+  padding: 0 50px 100px;
 }
 
 .visit-village__about-title {
-  margin: 0 0 clamp(1rem, 2vw, 1.6rem);
-  padding-left: clamp(0.6rem, 2.8vw, 2rem);
+  margin: 0 0 6px;
+  padding: 10px 10px 10px 50px;
   font-family: var(--theme-font-heading-2);
-  font-size: clamp(2.1rem, 4.8vw, 4rem);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-size: var(--theme-fs-page);
+  font-weight: 700;
+  line-height: var(--theme-lh-heading);
+  letter-spacing: -0.02em; /* Figma: -0.96px bei 48px */
   color: var(--theme-color-text);
-  text-transform: lowercase;
 }
 
 .visit-village__about-box {
   position: relative;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 19px;
   width: 100%;
-  background: #f2eee6;
-  border-radius: clamp(1.5rem, 3vw, 3rem);
-  padding: clamp(1.1rem, 2.5vw, 2rem) clamp(1rem, 2.6vw, 1.9rem);
-  color: #3f382e;
+  min-height: 284px;
+  padding: 44px 251px 44px 41px; /* rechts 41 + 210 px frei wie in Figma */
+  border-radius: 49px;
+  background-color: var(--theme-color-accent);
+  color: var(--theme-color-accent-2);
 }
 
 .visit-village__about-lead {
-  margin: 0 0 0.55rem;
-  width: 75%;
+  margin: 0;
   font-family: var(--theme-font-body);
-  font-size: clamp(1.05rem, 1.6vw, 1.6rem);
+  font-size: var(--theme-fs-subheading);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: var(--theme-lh-heading);
   text-align: left;
 }
 
-.visit-village__about-body {
+.visit-village__about-body p {
   margin: 0;
-  width: 75%;
   font-family: var(--theme-font-body);
-  font-size: clamp(0.95rem, 1.25vw, 1.12rem);
-  line-height: 1.38;
+  font-size: var(--theme-fs-body);
+  line-height: var(--theme-lh-body);
   text-align: left;
-  white-space: pre-wrap;
 }
 
 .visit-village__deko {
@@ -180,8 +200,8 @@
 .visit-village__deko--milkyway {
   width: 206px;
   height: 193px;
-  right: 245px;
-  top: -60px;
+  right: 324px;
+  top: -65px;
 }
 
 .visit-village__deko--element-2 {
@@ -194,8 +214,8 @@
 .visit-village__deko--star {
   width: 206px;
   height: 193px;
-  right: 110px;
-  bottom: -120px;
+  right: 91px;
+  bottom: -27px; /* Figma: -127px unter der Box; hier zählt das Padding unten (100px) mit */
 }
 
 @media (max-width: 991px) {

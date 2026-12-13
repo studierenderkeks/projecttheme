@@ -206,7 +206,7 @@
                             "label": "visit the town",
                             "name": "visit_the_town",
                             "aria-label": "",
-                            "type": "acfe_button",
+                            "type": "link",
                             "instructions": "",
                             "required": 0,
                             "conditional_logic": 0,
@@ -215,13 +215,7 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "button_value": "Submit",
-                            "button_type": "button",
-                            "button_class": "acf-button button button-secondary",
-                            "button_id": "",
-                            "button_before": "",
-                            "button_after": "http:\/\/localhost:8881\/contact\/",
-                            "button_ajax": 0,
+                            "return_format": "array",
                             "allow_in_bindings": 0
                         },
                         {
@@ -2490,5 +2484,5 @@
             "json"
         ]
     },
-    "modified": 1797173150
+    "modified": 1797173584
 }

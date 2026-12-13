@@ -8,13 +8,18 @@ if (!function_exists('have_rows') || !have_rows('page_modules')) {
   return;
 }
 
+// Module aus dem Figma-Design bringen ihre Abstände selbst mit und haben standardmäßig kein Bootstrap-Padding
+$modules_without_padding = ['visit_village'];
+
 while (have_rows('page_modules')) : the_row();
 
-  // Section-Optionen 
+  $default_padding_y = in_array(get_row_layout(), $modules_without_padding, true) ? 'py-0' : 'py-5';
+
+  // Section-Optionen
   $opts = [
     'name'       => get_row_layout(),
     'container'  => get_sub_field('container') ?: 'container-lg',
-    'padding_y'  => get_sub_field('padding_y') ?: 'py-5',
+    'padding_y'  => get_sub_field('padding_y') ?: $default_padding_y,
     'bg'         => get_sub_field('background') ?: 'none',
     'id'         => get_sub_field('id-anchor') ?: '',
     'show_on'    => get_sub_field('show-on') ?: 'everywhere',
