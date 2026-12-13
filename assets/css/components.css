@@ -1372,428 +1372,184 @@
   }
 }
 
-/* Characteristic — Depression */
-.section.characteristic_depression {
-  width: 100vw;
-  max-width: none;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  padding: 0;
-  background: #393E46;
+/*** Monster Characteristic ***/
+/* Design: Figma „characteristic“ der Monster-Seiten, Depression (Node 5213:385) */
+
+.monster-characteristic {
+  display: flex;
+  align-items: flex-start;
+  min-height: 950px;
+  padding-top: 100px;
+  background-color: var(--theme-color-secondary);
+  color: var(--theme-color-text);
 }
 
-.section.characteristic_depression > .container-lg,
-.section.characteristic_depression > .container-fluid,
-.section.characteristic_depression > .container {
-  width: 100%;
-  max-width: none;
-  padding: 0;
-}
-
-.characteristic-depression {
-  width: 100%;
-  min-height: 775px;
-  background: #393E46;
-  color: #FFFFFF;
-  overflow: hidden;
-}
-
-.characteristic-depression__inner {
-  width: 100%;
-  min-height: 775px;
-  display: grid;
-  grid-template-columns: minmax(520px, 570px) 870px;
-  justify-content: center;
-  align-items: start;
-}
-
-.characteristic-depression__copy {
+.monster-characteristic__copy {
+  flex: 1 1 0;
   min-width: 0;
-  padding: 100px 0 0 50px;
-  color: #FFFFFF;
+  padding-left: 50px;
 }
 
-.characteristic-depression__title {
+/* Titel: Name (Dark London) und „monster“ (Bloomie) überlappen versetzt, je nach Monster anders */
+.monster-characteristic__title {
   position: relative;
   width: 520px;
   height: 153px;
   margin: 0;
-  color: #FFFFFF;
-  line-height: 1.2;
-  letter-spacing: -3px;
+  color: var(--theme-color-text);
+  font-size: var(--theme-fs-hero);
+  line-height: var(--theme-lh-heading);
+  letter-spacing: -0.03em; /* Figma: -2.16px bei 72px */
   white-space: nowrap;
 }
 
-.characteristic-depression__title-main {
+.monster-characteristic__name,
+.monster-characteristic__monster,
+.monster-characteristic__subtitle {
   position: absolute;
-  left: 0;
   top: 0;
-  z-index: 2;
-  font-family: var(--theme-font-heading);
-  font-size: 72px;
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -3px;
+  left: 0;
 }
 
-.characteristic-depression__title-overlap {
-  position: absolute;
-  left: 231px;
-  top: 67px;
+.monster-characteristic__name {
   z-index: 1;
-  font-family: var(--theme-font-heading-2);
-  font-size: 72px;
+  font-family: var(--theme-font-heading);
   font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -3px;
 }
 
-.characteristic-depression__text {
-  width: 520px;
-  max-width: calc(100% - 50px);
+.monster-characteristic__monster {
+  font-family: var(--theme-font-heading-2);
+  font-weight: 700;
+}
+
+.monster-characteristic__subtitle {
+  font-family: var(--theme-font-heading-2);
+  font-size: var(--theme-fs-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Variante Depression: „monster“ 231 px rechts, 67 px tiefer */
+.monster-characteristic--depression .monster-characteristic__monster {
+  top: 67px;
+  left: 231px;
+}
+
+.monster-characteristic__text {
   display: flex;
   flex-direction: column;
   gap: 50px;
-  margin-top: -20px;
-  font-family: var(--theme-font-body);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: #FFFFFF;
-  white-space: normal;
+  max-width: 520px;
+  margin-top: 26px;
 }
 
-.characteristic-depression__text p {
+.monster-characteristic__text p {
   margin: 0;
-  font: inherit;
-  line-height: 1.5;
-  color: #FFFFFF;
+  font-family: var(--theme-font-body);
+  font-size: var(--theme-fs-body);
+  line-height: var(--theme-lh-body);
 }
 
-.characteristic-depression__text blockquote {
+.monster-characteristic__quote {
   margin: 0;
-  padding: 0;
-  border: 0;
-  font-family: var(--theme-font-body);
-  font-size: 20px;
+}
+
+.monster-characteristic__quote p {
+  font-size: var(--theme-fs-subheading);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0;
-  color: #FFFFFF;
+  line-height: var(--theme-lh-heading);
 }
 
-.characteristic-depression__illustration {
-  width: 870px;
+/* Illustration: 857 × 763, rechtsbündig in einer 870 px breiten Spalte */
+.monster-characteristic__illustration {
+  display: flex;
+  flex: 0 0 870px;
+  justify-content: flex-end;
   height: 775px;
   margin: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  overflow: hidden;
 }
 
-.characteristic-depression__image {
+.monster-characteristic__image {
+  display: block;
   width: 857px;
   height: 763px;
   max-width: none;
   object-fit: contain;
-  object-position: center;
-  margin: 0 13px 12px 0;
 }
 
-@media (max-width: 1439px) and (min-width: 901px) {
-  .characteristic-depression__inner {
-    grid-template-columns: minmax(520px, 45%) 55%;
-  }
+/*** Monster Profile ***/
+/* Design: Figma „profile part“ der Monster-Seiten, Depression (Node 5213:396) */
 
-  .characteristic-depression__illustration {
-    width: 100%;
-  }
-
-  .characteristic-depression__image {
-    width: 857px;
-    height: 763px;
-  }
-}
-
-@media (max-width: 900px) {
-  .section.characteristic_depression {
-    width: 100%;
-    margin-left: 0;
-    margin-right: 0;
-  }
-
-  .characteristic-depression {
-    min-height: 0;
-  }
-
-  .characteristic-depression__inner {
-    min-height: 0;
-    grid-template-columns: 1fr;
-  }
-
-  .characteristic-depression__copy {
-    padding: 60px 24px 40px;
-  }
-
-  .characteristic-depression__title {
-    width: 100%;
-    height: 150px;
-  }
-
-  .characteristic-depression__title-main,
-  .characteristic-depression__title-overlap {
-    font-size: clamp(48px, 10vw, 72px);
-  }
-
-  .characteristic-depression__title-overlap {
-    left: 38%;
-  }
-
-  .characteristic-depression__text {
-    width: 100%;
-    max-width: 520px;
-    margin-top: -10px;
-  }
-
-  .characteristic-depression__illustration {
-    width: 100%;
-    height: auto;
-    justify-content: center;
-  }
-
-  .characteristic-depression__image {
-    width: min(857px, 100%);
-    height: auto;
-    aspect-ratio: 857 / 763;
-    margin: 0;
-  }
-}
-
-@media (max-width: 575px) {
-  .characteristic-depression__copy {
-    padding: 40px 20px 32px;
-  }
-
-  .characteristic-depression__title {
-    height: 118px;
-  }
-
-  .characteristic-depression__title-main,
-  .characteristic-depression__title-overlap {
-    font-size: 48px;
-  }
-
-  .characteristic-depression__title-overlap {
-    left: 32%;
-    top: 52px;
-  }
-
-  .characteristic-depression__text {
-    gap: 32px;
-  }
-}
-
-/* Profile — Depression */
-.section.profile_depression {
-  width: 100vw;
-  max-width: none;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  padding: 0;
-  background: #393E46;
-}
-
-.section.profile_depression > .container-lg,
-.section.profile_depression > .container-fluid,
-.section.profile_depression > .container {
-  width: 100%;
-  max-width: none;
-  padding: 0;
-}
-
-.profile-depression {
-  width: 100%;
-  background: #393E46;
-  color: #FFFFFF;
-}
-
-.profile-depression__inner {
+.monster-profile {
   position: relative;
-  width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 0 0 100px;
-}
-
-.profile-depression__content {
   display: flex;
-  flex-direction: column;
-  gap: 13px;
-  padding: 0 50px;
+  align-items: center;
+  min-height: 641px;
+  background-color: var(--theme-color-secondary);
 }
 
-.profile-depression__title {
-  margin: 0;
-  color: #FFFFFF;
+.monster-profile__inner {
+  flex: 1 1 auto;
+  padding: 0 400px 86px 50px; /* Figma: unten 100 px, die Box ragt aber 14 px in diesen Abstand */
+}
+
+.monster-profile__title {
+  margin: 0 0 13px;
+  color: var(--theme-color-text);
   font-family: var(--theme-font-heading-2);
-  font-size: 48px;
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.96px;
+  font-size: var(--theme-fs-page);
+  font-weight: 700;
+  line-height: var(--theme-lh-heading);
+  letter-spacing: -0.02em; /* Figma: -0.96px bei 48px */
 }
 
-.profile-depression__card {
-  width: 100%;
-  min-height: 403px;
-  padding: 40px 39px;
-  border-radius: 49px;
-  background: #F2EEE6;
-  color: #222831;
+.monster-profile__box {
   display: flex;
   flex-direction: column;
   gap: 15px;
-}
-
-.profile-depression__row {
-  width: 100%;
-  display: inline-grid;
-  grid-template-columns: max-content;
-  grid-template-rows: max-content;
-  place-items: start;
-}
-
-.profile-depression__label,
-.profile-depression__value {
+  min-width: 780px;
   margin: 0;
+  padding: 40px 39px;
+  border-radius: 49px;
+  background-color: var(--theme-color-accent);
+  color: var(--theme-color-primary);
 }
 
-.profile-depression__label {
+.monster-profile__row {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 561px);
+  align-items: start;
+}
+
+.monster-profile__label {
+  margin: 0;
   font-family: var(--theme-font-body);
-  grid-column: 1;
-  grid-row: 1;
-  font-size: 20px;
+  font-size: var(--theme-fs-subheading);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: 0;
-  white-space: nowrap;
+  line-height: var(--theme-lh-heading);
 }
 
-.profile-depression__value {
-  grid-column: 1;
-  grid-row: 1;
-  width: 510px;
-  max-width: calc(100% - 190px);
-  margin-left: 190px;
-  margin-top: 2px;
+.monster-profile__value {
+  margin: 2px 0 0;
   font-family: var(--theme-font-body);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: 0;
+  font-size: var(--theme-fs-body);
+  line-height: var(--theme-lh-body);
 }
 
-.profile-depression__row:last-child .profile-depression__value {
-  width: 561px;
-}
-
-.profile-depression__deco {
+/* Sterne: ragen 41 px in den Bereich darüber */
+.monster-profile__deko {
   position: absolute;
-  right: 60px;
+  z-index: 1;
   top: -41px;
+  right: 60px;
   width: 283px;
   height: 347px;
-  margin: 0;
+  pointer-events: none;
 }
 
-.profile-depression__deco-image {
+.monster-profile__deko-img {
+  display: block;
   width: 100%;
   height: 100%;
-  display: block;
   object-fit: contain;
-}
-
-@media (max-width: 1199px) {
-  .profile-depression__inner {
-    padding-bottom: 80px;
-  }
-
-  .profile-depression__content {
-    padding: 0 40px;
-  }
-
-  .profile-depression__deco {
-    right: 24px;
-    top: -22px;
-    width: 240px;
-    height: 294px;
-  }
-}
-
-@media (max-width: 900px) {
-  .section.profile_depression {
-    width: 100%;
-    margin-left: 0;
-    margin-right: 0;
-  }
-
-  .profile-depression__inner {
-    padding: 20px 24px 56px;
-  }
-
-  .profile-depression__content {
-    padding: 0;
-  }
-
-  .profile-depression__title {
-    font-size: clamp(40px, 9.5vw, 48px);
-  }
-
-  .profile-depression__card {
-    padding: 28px 24px;
-    border-radius: 34px;
-    min-height: 0;
-  }
-
-  .profile-depression__row {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-
-  .profile-depression__label {
-    white-space: normal;
-    font-size: 18px;
-  }
-
-  .profile-depression__value {
-    width: 100%;
-    max-width: none;
-    margin-left: 0;
-    margin-top: 0;
-    font-size: 15px;
-  }
-
-  .profile-depression__deco {
-    top: -10px;
-    right: 8px;
-    width: 165px;
-    height: 202px;
-  }
-}
-
-@media (max-width: 575px) {
-  .profile-depression__inner {
-    padding: 16px 20px 40px;
-  }
-
-  .profile-depression__card {
-    border-radius: 28px;
-    padding: 24px 18px;
-  }
-
-  .profile-depression__deco {
-    width: 130px;
-    height: 160px;
-  }
 }

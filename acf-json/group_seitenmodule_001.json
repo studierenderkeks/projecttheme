@@ -964,182 +964,6 @@
                     "acfe_flexible_settings_size": false,
                     "acfe_flexible_modal_edit_size": false
                 },
-                "layout_6b15556d90a8a": {
-                    "key": "layout_6b15556d90a8a",
-                    "name": "characteristic_depression",
-                    "label": "characteristic (depression)",
-                    "display": "block",
-                    "sub_fields": [
-                        {
-                            "key": "field_6b15558690a8d",
-                            "label": "depression title",
-                            "name": "depression_title",
-                            "aria-label": "",
-                            "type": "text",
-                            "instructions": "",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "default_value": "",
-                            "maxlength": "",
-                            "allow_in_bindings": 0,
-                            "placeholder": "",
-                            "prepend": "",
-                            "append": ""
-                        },
-                        {
-                            "key": "field_6b15559b90a8e",
-                            "label": "depression introduction text",
-                            "name": "depression_introduction_text",
-                            "aria-label": "",
-                            "type": "text",
-                            "instructions": "",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "default_value": "",
-                            "maxlength": "",
-                            "allow_in_bindings": 0,
-                            "placeholder": "",
-                            "prepend": "",
-                            "append": ""
-                        },
-                        {
-                            "key": "field_6b1555b290a8f",
-                            "label": "depression quote",
-                            "name": "depression_quote",
-                            "aria-label": "",
-                            "type": "text",
-                            "instructions": "",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "default_value": "",
-                            "maxlength": "",
-                            "allow_in_bindings": 0,
-                            "placeholder": "",
-                            "prepend": "",
-                            "append": ""
-                        },
-                        {
-                            "key": "field_6b1555ba90a90",
-                            "label": "depression illustration",
-                            "name": "depression_illustration",
-                            "aria-label": "",
-                            "type": "image",
-                            "instructions": "",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "uploader": "",
-                            "return_format": "array",
-                            "library": "all",
-                            "acfe_thumbnail": 0,
-                            "min_width": "",
-                            "min_height": "",
-                            "min_size": "",
-                            "max_width": "",
-                            "max_height": "",
-                            "max_size": "",
-                            "mime_types": "",
-                            "allow_in_bindings": 0,
-                            "preview_size": "medium"
-                        }
-                    ],
-                    "min": "",
-                    "max": "",
-                    "acfe_flexible_category": "",
-                    "acfe_flexible_render_template": false,
-                    "acfe_flexible_render_style": false,
-                    "acfe_flexible_render_script": false,
-                    "acfe_flexible_thumbnail": false,
-                    "acfe_flexible_settings": false,
-                    "acfe_flexible_settings_size": false,
-                    "acfe_flexible_modal_edit_size": false
-                },
-                "layout_6b19631694a81": {
-                    "key": "layout_6b19631694a81",
-                    "name": "profile_depression",
-                    "label": "profile (depression)",
-                    "display": "block",
-                    "sub_fields": [
-                        {
-                            "key": "field_6b19636094a86",
-                            "label": "profile depression",
-                            "name": "profile_depression",
-                            "aria-label": "",
-                            "type": "text",
-                            "instructions": "",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "default_value": "",
-                            "maxlength": "",
-                            "allow_in_bindings": 0,
-                            "placeholder": "",
-                            "prepend": "",
-                            "append": ""
-                        },
-                        {
-                            "key": "field_6b19636b94a87",
-                            "label": "dekoelement 05",
-                            "name": "dekoelement_05",
-                            "aria-label": "",
-                            "type": "image",
-                            "instructions": "",
-                            "required": 0,
-                            "conditional_logic": 0,
-                            "wrapper": {
-                                "width": "",
-                                "class": "",
-                                "id": ""
-                            },
-                            "uploader": "",
-                            "return_format": "array",
-                            "library": "all",
-                            "acfe_thumbnail": 0,
-                            "min_width": "",
-                            "min_height": "",
-                            "min_size": "",
-                            "max_width": "",
-                            "max_height": "",
-                            "max_size": "",
-                            "mime_types": "",
-                            "allow_in_bindings": 0,
-                            "preview_size": "medium"
-                        }
-                    ],
-                    "min": "",
-                    "max": "",
-                    "acfe_flexible_category": "",
-                    "acfe_flexible_render_template": false,
-                    "acfe_flexible_render_style": false,
-                    "acfe_flexible_render_script": false,
-                    "acfe_flexible_thumbnail": false,
-                    "acfe_flexible_settings": false,
-                    "acfe_flexible_settings_size": false,
-                    "acfe_flexible_modal_edit_size": false
-                },
                 "layout_breaker": {
                     "key": "layout_breaker",
                     "name": "breaker",
@@ -2551,6 +2375,305 @@
                     "acfe_flexible_settings": false,
                     "acfe_flexible_settings_size": false,
                     "acfe_flexible_modal_edit_size": false
+                },
+                "layout_6b2d4c0a71a00": {
+                    "key": "layout_6b2d4c0a71a00",
+                    "name": "monster_characteristic",
+                    "label": "monster characteristic",
+                    "display": "block",
+                    "min": "",
+                    "max": "",
+                    "acfe_flexible_category": "",
+                    "acfe_flexible_render_template": false,
+                    "acfe_flexible_render_style": false,
+                    "acfe_flexible_render_script": false,
+                    "acfe_flexible_thumbnail": false,
+                    "acfe_flexible_settings": false,
+                    "acfe_flexible_settings_size": false,
+                    "acfe_flexible_modal_edit_size": false,
+                    "sub_fields": [
+                        {
+                            "key": "field_6b2d4c0a71a01",
+                            "label": "monster name",
+                            "name": "monster_name",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Wird als Seitentitel (h1) ausgegeben, z. B. „depression“.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_6b2d4c0a71a02",
+                            "label": "monster subtitle",
+                            "name": "monster_subtitle",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "Optional, z. B. „obsessive-compulsive disorder“.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_6b2d4c0a71a03",
+                            "label": "title variant",
+                            "name": "title_variant",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "Anordnung von Name, „monster“ und Untertitel wie in Figma.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "depression": "depression",
+                                "anxiety": "anxiety",
+                                "ed": "eating disorder",
+                                "ocd": "ocd"
+                            },
+                            "default_value": "depression",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "allow_custom": 0,
+                            "search_placeholder": "",
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_6b2d4c0a71a04",
+                            "label": "monster illustration",
+                            "name": "monster_illustration",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "Alt-Text in der Mediathek pflegen.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "uploader": "",
+                            "return_format": "array",
+                            "library": "all",
+                            "acfe_thumbnail": 0,
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "",
+                            "preview_size": "medium",
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_6b2d4c0a71a05",
+                            "label": "monster text",
+                            "name": "monster_text",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Leerzeile = neuer Absatzblock, Zeilenumbruch = neue Zeile.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "rows": 6,
+                            "placeholder": "",
+                            "new_lines": "",
+                            "acfe_textarea_code": 0,
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_6b2d4c0a71a06",
+                            "label": "monster quote",
+                            "name": "monster_quote",
+                            "aria-label": "",
+                            "type": "textarea",
+                            "instructions": "Mit Anführungszeichen eingeben, Zeilenumbrüche bleiben erhalten.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "rows": 6,
+                            "placeholder": "",
+                            "new_lines": "",
+                            "acfe_textarea_code": 0,
+                            "allow_in_bindings": 0
+                        }
+                    ]
+                },
+                "layout_6b2d4c0a71b00": {
+                    "key": "layout_6b2d4c0a71b00",
+                    "name": "monster_profile",
+                    "label": "monster profile",
+                    "display": "block",
+                    "min": "",
+                    "max": "",
+                    "acfe_flexible_category": "",
+                    "acfe_flexible_render_template": false,
+                    "acfe_flexible_render_style": false,
+                    "acfe_flexible_render_script": false,
+                    "acfe_flexible_thumbnail": false,
+                    "acfe_flexible_settings": false,
+                    "acfe_flexible_settings_size": false,
+                    "acfe_flexible_modal_edit_size": false,
+                    "sub_fields": [
+                        {
+                            "key": "field_6b2d4c0a71b01",
+                            "label": "profile title",
+                            "name": "profile_title",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "profile",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_6b2d4c0a71b04",
+                            "label": "profile deko",
+                            "name": "profile_deko",
+                            "aria-label": "",
+                            "type": "image",
+                            "instructions": "Dekorativ, wird ohne Alt-Text ausgegeben.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "uploader": "",
+                            "return_format": "array",
+                            "library": "all",
+                            "acfe_thumbnail": 0,
+                            "min_width": "",
+                            "min_height": "",
+                            "min_size": "",
+                            "max_width": "",
+                            "max_height": "",
+                            "max_size": "",
+                            "mime_types": "",
+                            "preview_size": "medium",
+                            "allow_in_bindings": 0
+                        },
+                        {
+                            "key": "field_6b2d4c0a71b02",
+                            "label": "profile rows",
+                            "name": "profile_rows",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "table",
+                            "min": 0,
+                            "max": 0,
+                            "rows_per_page": 20,
+                            "button_label": "Zeile hinzufügen",
+                            "collapsed": "",
+                            "acfe_repeater_stylised_button": 0,
+                            "sub_fields": [
+                                {
+                                    "key": "field_6b2d4c0a71b05",
+                                    "label": "label",
+                                    "name": "label",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "30",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_6b2d4c0a71b02",
+                                    "allow_in_bindings": 0
+                                },
+                                {
+                                    "key": "field_6b2d4c0a71b06",
+                                    "label": "value",
+                                    "name": "value",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "70",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_6b2d4c0a71b02",
+                                    "allow_in_bindings": 0
+                                }
+                            ],
+                            "allow_in_bindings": 0
+                        }
+                    ]
                 }
             },
             "min": "",
@@ -2592,5 +2715,5 @@
             "json"
         ]
     },
-    "modified": 1797174848
+    "modified": 1797174948
 }

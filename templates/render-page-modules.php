@@ -10,7 +10,8 @@ if (!function_exists('have_rows') || !have_rows('page_modules')) {
 
 // Module aus dem Figma-Design sind seitenbreit: kein Bootstrap-Container (statt 100vw, das den Scrollbalken
 // mitzählt) und standardmäßig kein Bootstrap-Padding, da sie ihre Abstände selbst mitbringen
-$full_width_modules = ['visit_village', 'meet_monsters', 'box_both', 'questions_box', 'village'];
+$full_width_modules = ['visit_village', 'meet_monsters', 'box_both', 'questions_box', 'village',
+  'monster_characteristic', 'monster_profile'];
 
 while (have_rows('page_modules')) : the_row();
 
@@ -106,11 +107,11 @@ while (have_rows('page_modules')) : the_row();
     case 'project_highlight':
       get_template_part('template-parts/flex/layout', 'project-highlight'); break;
 
-    case 'characteristic_depression':
-      get_template_part('template-parts/flex/layout', 'characteristic-depression'); break;
+    case 'monster_characteristic':
+      get_template_part('template-parts/flex/layout', 'monster-characteristic'); break;
 
-    case 'profile_depression':
-      get_template_part('template-parts/flex/layout', 'profile-depression'); break;
+    case 'monster_profile':
+      get_template_part('template-parts/flex/layout', 'monster-profile'); break;
   }
 
   if (function_exists('section_close')) {
