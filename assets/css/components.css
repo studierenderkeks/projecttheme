@@ -30,10 +30,8 @@
 /* Bildbereich „pic with button“: 1440 × 1212, skaliert mit der Fensterbreite, Bildausschnitt wie in Figma */
 .visit-village__scene {
   position: relative;
-  width: 100vw;
+  width: 100%;
   aspect-ratio: 1440 / 1212;
-  margin-right: calc(50% - 50vw);
-  margin-left: calc(50% - 50vw);
   overflow: hidden;
 }
 
@@ -130,8 +128,8 @@
 .visit-village__about {
   position: relative;
   max-width: none;
-  width: 100vw;
-  margin: 20px calc(50% - 50vw) 0;
+  width: 100%;
+  margin: 20px 0 0;
   padding: 0 50px 205px; /* Figma: Modul ist 1805 px hoch, unter der Box bleiben 205 px */
 }
 
@@ -155,10 +153,16 @@
   gap: 19px;
   width: 100%;
   min-height: 284px;
-  padding: 44px 251px 44px 41px; /* rechts 41 + 210 px frei wie in Figma */
+  padding: 44px 41px;
   border-radius: 49px;
   background-color: var(--theme-color-accent);
   color: var(--theme-color-accent-2);
+}
+
+/* Textspalte wie in Figma 1048 px breit, rechts bleibt der Rest der Box frei */
+.visit-village__about-lead,
+.visit-village__about-body {
+  max-width: 1048px;
 }
 
 .visit-village__about-lead {
@@ -628,9 +632,7 @@
 /* Design: Figma „meet monsters box“ (Node 5276:2982) */
 
 .meet-monsters {
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
+  width: 100%;
   background-color: var(--theme-color-primary);
   color: var(--theme-color-text);
 }
@@ -790,10 +792,8 @@
 
 .box-both {
   display: flex;
-  width: 100vw;
+  width: 100%;
   height: 445px;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
   overflow: hidden;
 }
 
@@ -1044,10 +1044,8 @@
 /* Design: Figma „questions box“ (Node 5169:342) */
 
 .questions-box {
-  width: 100vw;
+  width: 100%;
   height: 710px;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
   display: flex;
   align-items: center;
   justify-content: center;

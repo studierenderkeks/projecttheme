@@ -8,17 +8,19 @@ if (!function_exists('have_rows') || !have_rows('page_modules')) {
   return;
 }
 
-// Module aus dem Figma-Design bringen ihre Abstände selbst mit und haben standardmäßig kein Bootstrap-Padding
-$modules_without_padding = ['visit_village', 'meet_monsters', 'box_both', 'questions_box'];
+// Module aus dem Figma-Design sind seitenbreit: kein Bootstrap-Container (statt 100vw, das den Scrollbalken
+// mitzählt) und standardmäßig kein Bootstrap-Padding, da sie ihre Abstände selbst mitbringen
+$full_width_modules = ['visit_village', 'meet_monsters', 'box_both', 'questions_box'];
 
 while (have_rows('page_modules')) : the_row();
 
-  $default_padding_y = in_array(get_row_layout(), $modules_without_padding, true) ? 'py-0' : 'py-5';
+  $is_full_width = in_array(get_row_layout(), $full_width_modules, true);
+  $default_padding_y = $is_full_width ? 'py-0' : 'py-5';
 
   // Section-Optionen
   $opts = [
     'name'       => get_row_layout(),
-    'container'  => get_sub_field('container') ?: 'container-lg',
+    'container'  => $is_full_width ? 'none' : (get_sub_field('container') ?: 'container-lg'),
     'padding_y'  => get_sub_field('padding_y') ?: $default_padding_y,
     'bg'         => get_sub_field('background') ?: 'none',
     'id'         => get_sub_field('id-anchor') ?: '',
