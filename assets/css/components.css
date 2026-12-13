@@ -1688,3 +1688,81 @@
   height: 100%;
   object-fit: contain;
 }
+
+/*** Textseite (Impressum, privacy policy) ***/
+/* Kein Figma-Design: Titel wie 404-Seite, Fließtext wie Monster-Seiten */
+
+.text-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 100px 0 150px;
+  color: var(--theme-color-text);
+}
+
+.text-page__title {
+  margin: 0 0 60px;
+  font-family: var(--theme-font-heading);
+  font-size: var(--theme-fs-hero);
+  font-weight: 400;
+  line-height: var(--theme-lh-heading);
+  letter-spacing: -0.03em; /* wie 404-Seite: -2.16px bei 72px */
+}
+
+.text-page__content h1,
+.text-page__content h2,
+.text-page__content h3 {
+  margin: 50px 0 16px;
+  font-family: var(--theme-font-heading-2);
+  font-size: var(--theme-fs-heading);
+  font-weight: 700;
+  line-height: var(--theme-lh-heading);
+  color: inherit;
+}
+
+.text-page__content h3 {
+  font-size: var(--theme-fs-subheading);
+}
+
+.text-page__content > :first-child {
+  margin-top: 0;
+}
+
+.text-page__content p,
+.text-page__content ul,
+.text-page__content ol {
+  margin: 0 0 16px;
+  font-family: var(--theme-font-body);
+  font-size: var(--theme-fs-body);
+  line-height: var(--theme-lh-body);
+}
+
+.text-page__content > :last-child {
+  margin-bottom: 0;
+}
+
+/* Links im Fließtext unterstrichen, damit sie auch ohne Farbunterschied erkennbar sind */
+.text-page__content a,
+.text-page__content a:hover,
+.text-page__content a:focus,
+.text-page__content a:active {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  transition: color 0.3s ease-in-out;
+}
+
+.text-page__content a:hover,
+.text-page__content a:focus-visible {
+  color: var(--theme-color-highlight);
+}
+
+.text-page__content a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .text-page__content a {
+    transition: none;
+  }
+}
