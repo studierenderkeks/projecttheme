@@ -741,7 +741,7 @@
                             "label": "get some help button 02",
                             "name": "get_some_help_button_02",
                             "aria-label": "",
-                            "type": "acfe_button",
+                            "type": "link",
                             "instructions": "",
                             "required": 0,
                             "conditional_logic": 0,
@@ -750,13 +750,7 @@
                                 "class": "",
                                 "id": ""
                             },
-                            "button_value": "Submit",
-                            "button_type": "button",
-                            "button_class": "acf-button button button-secondary",
-                            "button_id": "",
-                            "button_before": "",
-                            "button_after": "",
-                            "button_ajax": 0,
+                            "return_format": "array",
                             "allow_in_bindings": 0
                         }
                     ],
@@ -2466,5 +2460,5 @@
             "json"
         ]
     },
-    "modified": 1797174648
+    "modified": 1797174748
 }

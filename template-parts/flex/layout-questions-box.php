@@ -1,8 +1,10 @@
 <?php
 /**
  * Questions Box
- * Fields: questions_and_importance_text, deko_03_milkyway02,
- *         dekoelement_03, deko_04_plink, dekoelement_04
+ * Felder: questions_and_importance_text (text), deko_03_milkyway02 (image),
+ *         dekoelement_03 (image), deko_04_plink (image), dekoelement_04 (image),
+ *         get_some_help_button_02 (link)
+ * Design: Figma „questions box“ (Node 5169:342)
  */
 
 $title = trim((string) get_sub_field('questions_and_importance_text'));
@@ -13,7 +15,6 @@ $resolve_image = static function ($image): array {
     return [
       'id' => !empty($image['ID']) ? (int) $image['ID'] : 0,
       'url' => !empty($image['url']) ? (string) $image['url'] : '',
-      'alt' => !empty($image['alt']) ? (string) $image['alt'] : '',
     ];
   }
 
@@ -21,63 +22,83 @@ $resolve_image = static function ($image): array {
   return [
     'id' => $id,
     'url' => $id ? (string) wp_get_attachment_url($id) : '',
-    'alt' => $id ? (string) get_post_meta($id, '_wp_attachment_image_alt', true) : '',
   ];
 };
 
-$left_main = $resolve_image(get_sub_field('deko_03_milkyway02'));
-$left_deko = $resolve_image(get_sub_field('dekoelement_03'));
-$right_main = $resolve_image(get_sub_field('deko_04_plink'));
-$right_deko = $resolve_image(get_sub_field('dekoelement_04'));
+$milkyway = $resolve_image(get_sub_field('deko_03_milkyway02'));
+$stars_left = $resolve_image(get_sub_field('dekoelement_03'));
+$figure = $resolve_image(get_sub_field('deko_04_plink'));
+$stars_right = $resolve_image(get_sub_field('dekoelement_04'));
 
-$body = __('If you can see a part of yourself in a monster, please make sure to check out some helplines or contact your doctor of choice. If you see a monster clinging to someone you know, it can be difficult to address. Make sure you do not overwhelm the person and give them time and empathy. Many people do not know about their illnesses until to a critical point. It is good to be safe and make sure the people around you are alright. It is always important to be there for someone. Even if the person does not seem to want that, offering a listening ear is always a good start to show someone they are not alone. If the situation is critical, please do not wait and contact a helpline for further instructions.', 'projecttheme');
+$button = get_sub_field('get_some_help_button_02');
+$button_url = is_array($button) && !empty($button['url']) ? (string) $button['url'] : '';
+$button_label = is_array($button) && !empty($button['title']) ? (string) $button['title'] : __('get some help', 'projecttheme');
+$button_target = is_array($button) && !empty($button['target']) ? (string) $button['target'] : '_self';
+
+$paragraphs = [
+  __('If you can see a part of yourself in a monster, please make sure to check out some helplines or contact your doctor of choice.', 'projecttheme'),
+  __('If you see a monster clinging to someone you know, it can be difficult to address. Make sure you do not overwhelm the person and give them time and empathy. Many people do not know about their illnesses until to a critical point. It is good to be safe and make sure the people around you are alright. It is always important to be there for someone. Even if the person does not seem to want that, offering a listening ear is always a good start to show someone they are not alone. If the situation is critical, please do not wait and contact a helpline for further instructions.', 'projecttheme'),
+];
+
+// Reine Dekoration: ohne alt-Text, für Screenreader versteckt
+$render_deko_image = static function (array $image, string $modifier): void {
+  $class = 'questions-box__image questions-box__image--' . $modifier;
+
+  if (!empty($image['id'])) {
+    echo wp_get_attachment_image($image['id'], 'large', false, [
+      'class' => $class,
+      'loading' => 'lazy',
+      'decoding' => 'async',
+      'alt' => '',
+      'aria-hidden' => 'true',
+    ]);
+  } elseif (!empty($image['url'])) {
+    echo '<img class="' . esc_attr($class) . '" src="' . esc_url($image['url']) . '" alt="" aria-hidden="true" loading="lazy" decoding="async">';
+  }
+};
+
+$has_image = static function (array $image): bool {
+  return !empty($image['id']) || !empty($image['url']);
+};
 ?>
 
-<section class="questions-box" aria-label="<?php echo esc_attr($title); ?>">
+<div class="questions-box">
   <div class="questions-box__inner">
     <h2 class="questions-box__title"><?php echo esc_html($title); ?></h2>
 
     <div class="questions-box__panel">
-      <?php if (!empty($left_main['id']) || !empty($left_main['url']) || !empty($left_deko['id']) || !empty($left_deko['url'])): ?>
-        <div class="questions-box__left-illustration" aria-hidden="true">
-          <?php if (!empty($left_main['id'])): ?>
-            <?php echo wp_get_attachment_image($left_main['id'], 'large', false, ['class' => 'questions-box__image questions-box__image--left-main', 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '']); ?>
-          <?php elseif (!empty($left_main['url'])): ?>
-            <img class="questions-box__image questions-box__image--left-main" src="<?php echo esc_url($left_main['url']); ?>" alt="" loading="lazy" decoding="async">
-          <?php endif; ?>
-
-          <?php if (!empty($left_deko['id'])): ?>
-            <?php echo wp_get_attachment_image($left_deko['id'], 'medium', false, ['class' => 'questions-box__image questions-box__image--left-deko', 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '']); ?>
-          <?php elseif (!empty($left_deko['url'])): ?>
-            <img class="questions-box__image questions-box__image--left-deko" src="<?php echo esc_url($left_deko['url']); ?>" alt="" loading="lazy" decoding="async">
-          <?php endif; ?>
-        </div>
+      <?php if ($has_image($milkyway)) : ?>
+        <span class="questions-box__circle questions-box__circle--left" aria-hidden="true"></span>
       <?php endif; ?>
+      <?php
+      $render_deko_image($milkyway, 'milkyway');
+      $render_deko_image($stars_left, 'stars-left');
+      ?>
 
       <div class="questions-box__content">
-        <p class="questions-box__text"><?php echo esc_html($body); ?></p>
-        <div class="questions-box__action">
-          <button class="questions-box__button" aria-label="<?php echo esc_attr__('get some help', 'projecttheme'); ?>">
-            <?php echo esc_html__('get some help', 'projecttheme'); ?>
-          </button>
-        </div>
+        <?php foreach ($paragraphs as $paragraph) : ?>
+          <p class="questions-box__text"><?php echo esc_html($paragraph); ?></p>
+        <?php endforeach; ?>
+
+        <?php if ($button_url !== '') : ?>
+          <div class="questions-box__action">
+            <a
+              class="questions-box__button"
+              href="<?php echo esc_url($button_url); ?>"
+              target="<?php echo esc_attr($button_target); ?>"
+              <?php echo $button_target === '_blank' ? 'rel="noopener noreferrer"' : ''; ?>
+            ><?php echo esc_html($button_label); ?></a>
+          </div>
+        <?php endif; ?>
       </div>
 
-      <?php if (!empty($right_main['id']) || !empty($right_main['url']) || !empty($right_deko['id']) || !empty($right_deko['url'])): ?>
-        <div class="questions-box__right-illustration" aria-hidden="true">
-          <?php if (!empty($right_main['id'])): ?>
-            <?php echo wp_get_attachment_image($right_main['id'], 'large', false, ['class' => 'questions-box__image questions-box__image--right-main', 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '']); ?>
-          <?php elseif (!empty($right_main['url'])): ?>
-            <img class="questions-box__image questions-box__image--right-main" src="<?php echo esc_url($right_main['url']); ?>" alt="" loading="lazy" decoding="async">
-          <?php endif; ?>
-
-          <?php if (!empty($right_deko['id'])): ?>
-            <?php echo wp_get_attachment_image($right_deko['id'], 'medium', false, ['class' => 'questions-box__image questions-box__image--right-deko', 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '']); ?>
-          <?php elseif (!empty($right_deko['url'])): ?>
-            <img class="questions-box__image questions-box__image--right-deko" src="<?php echo esc_url($right_deko['url']); ?>" alt="" loading="lazy" decoding="async">
-          <?php endif; ?>
-        </div>
+      <?php if ($has_image($figure)) : ?>
+        <span class="questions-box__circle questions-box__circle--right" aria-hidden="true"></span>
       <?php endif; ?>
+      <?php
+      $render_deko_image($figure, 'figure');
+      $render_deko_image($stars_right, 'stars-right');
+      ?>
     </div>
   </div>
-</section>
+</div>
