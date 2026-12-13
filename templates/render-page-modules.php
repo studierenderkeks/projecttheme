@@ -9,7 +9,7 @@ if (!function_exists('have_rows') || !have_rows('page_modules')) {
 }
 
 // Module aus dem Figma-Design bringen ihre Abstände selbst mit und haben standardmäßig kein Bootstrap-Padding
-$modules_without_padding = ['visit_village'];
+$modules_without_padding = ['visit_village', 'meet_monsters'];
 
 while (have_rows('page_modules')) : the_row();
 

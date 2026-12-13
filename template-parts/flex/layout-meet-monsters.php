@@ -1,15 +1,12 @@
 <?php
 /**
  * Meet Monsters
- * Fields: meet_the_monsters_text, character_overview, contact_illustration
+ * Felder: meet_the_monsters_text (text), character_overview (link), contact_illustration (image)
+ * Design: Figma „meet monsters box“ (Node 5276:2982)
  */
 
-$title = get_sub_field('meet_the_monsters_text');
 $button = get_sub_field('character_overview');
 $image = get_sub_field('contact_illustration');
-
-$title = trim((string) $title);
-$title = $title !== '' ? $title : __('meet the monsters', 'projecttheme');
 
 $button_url = '';
 $button_title = __('character overview', 'projecttheme');
@@ -19,8 +16,6 @@ if (is_array($button)) {
   $button_url = !empty($button['url']) ? (string) $button['url'] : '';
   $button_title = !empty($button['title']) ? (string) $button['title'] : $button_title;
   $button_target = !empty($button['target']) ? (string) $button['target'] : '_self';
-} elseif (is_string($button) && $button !== '') {
-  $button_url = $button;
 }
 
 $image_id = 0;
@@ -36,7 +31,7 @@ if (is_array($image)) {
 }
 ?>
 
-<section class="meet-monsters" aria-label="Meet the monsters">
+<section class="meet-monsters" aria-label="<?php esc_attr_e('Meet the monsters', 'projecttheme'); ?>">
   <div class="meet-monsters__content">
     <div class="meet-monsters__copy">
       <h2 class="meet-monsters__title">
@@ -51,10 +46,6 @@ if (is_array($image)) {
            <?php if ($button_target === '_blank'): ?>rel="noopener noreferrer"<?php endif; ?>>
           <?php echo esc_html($button_title); ?>
         </a>
-      <?php else: ?>
-        <span class="meet-monsters__button" aria-hidden="true">
-          <?php echo esc_html($button_title); ?>
-        </span>
       <?php endif; ?>
     </div>
 
@@ -62,13 +53,12 @@ if (is_array($image)) {
       <figure class="meet-monsters__image">
         <?php if ($image_id): ?>
           <?php echo wp_get_attachment_image($image_id, 'full', false, [
-            'class' => 'img-fluid w-100',
+            'class' => 'meet-monsters__img',
             'loading' => 'lazy',
             'decoding' => 'async',
-            'alt' => $image_alt,
           ]); ?>
         <?php else: ?>
-          <img class="img-fluid w-100" src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($image_alt); ?>" loading="lazy" decoding="async">
+          <img class="meet-monsters__img" src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr($image_alt); ?>" loading="lazy" decoding="async">
         <?php endif; ?>
       </figure>
     <?php endif; ?>

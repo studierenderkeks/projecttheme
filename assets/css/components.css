@@ -132,7 +132,7 @@
   max-width: none;
   width: 100vw;
   margin: 20px calc(50% - 50vw) 0;
-  padding: 0 50px 100px;
+  padding: 0 50px 205px; /* Figma: Modul ist 1805 px hoch, unter der Box bleiben 205 px */
 }
 
 .visit-village__about-title {
@@ -215,7 +215,7 @@
   width: 206px;
   height: 193px;
   right: 91px;
-  bottom: -27px; /* Figma: -127px unter der Box; hier zählt das Padding unten (100px) mit */
+  bottom: 78px; /* Figma: -127px unter der Box; hier zählt das Padding unten (205px) mit */
 }
 
 @media (max-width: 991px) {
@@ -625,26 +625,27 @@
 }
 
 /*** Meet Monsters ***/
+/* Design: Figma „meet monsters box“ (Node 5276:2982) */
 
 .meet-monsters {
   width: 100vw;
   margin-left: calc(50% - 50vw);
   margin-right: calc(50% - 50vw);
-  background: #222831;
+  background-color: var(--theme-color-primary);
   color: var(--theme-color-text);
-  margin-top: 100px;
 }
 
 .meet-monsters__content {
-  min-height: 515px;
   display: flex;
   align-items: center;
   gap: 50px;
+  min-height: 555px;
   padding: 20px 0 20px 100px;
 }
 
+/* Titelblock 465 × 151 px, Button mittig darunter */
 .meet-monsters__copy {
-  flex: 0 0 288px;
+  flex: 0 0 465px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -653,12 +654,13 @@
 
 .meet-monsters__title {
   position: relative;
-  width: 288px;
-  height: 150px;
+  width: 465px;
+  height: 151px;
   margin: 0;
-  color: #fff;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  color: var(--theme-color-text);
+  font-size: var(--theme-fs-hero);
+  line-height: var(--theme-lh-heading);
+  letter-spacing: -0.03em; /* Figma: -2.16px bei 72px */
 }
 
 .meet-monsters__title-first,
@@ -669,57 +671,50 @@
 }
 
 .meet-monsters__title-first {
-  left: 0;
   top: 0;
+  left: 0;
   font-family: var(--theme-font-heading-2);
-  font-size: 72px;
+  font-weight: 700;
 }
 
 .meet-monsters__title-second {
-  left: 122px;
   top: 65px;
+  left: 122px;
   font-family: var(--theme-font-heading);
-  font-size: 72px;
+  font-weight: 400;
 }
 
 .meet-monsters__button {
-  position: relative;
-  left: 50px;
-  width: 288px;
-  height: 77px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 0;
+  width: 288px;
+  height: 77px;
   border-radius: 68.5px;
-  background: #e6dbc9;
-  color: #222831;
+  background-color: var(--theme-color-highlight);
+  color: var(--theme-color-primary);
   font-family: var(--theme-font-body);
-  font-size: 16px;
-  line-height: 1.5;
-  text-align: center;
+  font-size: var(--theme-fs-body);
+  line-height: var(--theme-lh-body);
   text-decoration: none;
-  letter-spacing: 0;
-  cursor: pointer;
+  transition: background-color 0.2s ease-out, color 0.2s ease-out;
 }
 
 .meet-monsters__button:hover,
 .meet-monsters__button:focus-visible {
-  background: var(--theme-color-accent);
-  color: #222831;
+  background-color: var(--theme-color-background);
+  color: var(--theme-color-text);
 }
 
+/* Bild 741 × 515 px, beginnt 50 px nach dem Titelblock */
 .meet-monsters__image {
-  flex: 1 1 741px;
+  flex: 1 1 0;
+  min-width: 0;
   max-width: 741px;
-  max-height: 515px;
   margin: 0;
-  overflow: hidden;
-  margin-left: auto;
-  margin-right: 50px;
 }
 
-.meet-monsters__image img {
+.meet-monsters__img {
   display: block;
   width: 100%;
   height: auto;
@@ -1057,14 +1052,9 @@
 
 /*** Adjacent Module Spacing ***/
 
-.section.meet_monsters,
 .section.box_both {
   padding-top: 0 !important;
   padding-bottom: 0 !important;
-}
-
-.meet-monsters {
-  margin-bottom: 0;
 }
 
 .box-both {
