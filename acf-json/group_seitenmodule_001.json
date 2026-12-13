@@ -2577,6 +2577,37 @@
                             "allow_in_bindings": 0
                         },
                         {
+                            "key": "field_6b2d4c0a71b07",
+                            "label": "profile variant",
+                            "name": "profile_variant",
+                            "aria-label": "",
+                            "type": "select",
+                            "instructions": "Höhe und Abstände wie in Figma, gleiche Auswahl wie oben bei „title variant“.",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "50",
+                                "class": "",
+                                "id": ""
+                            },
+                            "choices": {
+                                "depression": "depression",
+                                "anxiety": "anxiety",
+                                "ed": "eating disorder",
+                                "ocd": "ocd"
+                            },
+                            "default_value": "depression",
+                            "return_format": "value",
+                            "multiple": 0,
+                            "allow_null": 0,
+                            "ui": 0,
+                            "ajax": 0,
+                            "placeholder": "",
+                            "allow_custom": 0,
+                            "search_placeholder": "",
+                            "allow_in_bindings": 0
+                        },
+                        {
                             "key": "field_6b2d4c0a71b04",
                             "label": "profile deko",
                             "name": "profile_deko",
@@ -2715,5 +2746,5 @@
             "json"
         ]
     },
-    "modified": 1797174948
+    "modified": 1797175048
 }

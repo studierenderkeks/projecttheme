@@ -1373,12 +1373,11 @@
 }
 
 /*** Monster Characteristic ***/
-/* Design: Figma „characteristic“ der Monster-Seiten, Depression (Node 5213:385) */
+/* Design: Figma „characteristic“/„description“ der Monster-Seiten
+   Maße, die je Monster abweichen, stehen unten in den Varianten (--depression, --anxiety, …) */
 
 .monster-characteristic {
   display: flex;
-  align-items: flex-start;
-  min-height: 950px;
   padding-top: 100px;
   background-color: var(--theme-color-secondary);
   color: var(--theme-color-text);
@@ -1393,8 +1392,6 @@
 /* Titel: Name (Dark London) und „monster“ (Bloomie) überlappen versetzt, je nach Monster anders */
 .monster-characteristic__title {
   position: relative;
-  width: 520px;
-  height: 153px;
   margin: 0;
   color: var(--theme-color-text);
   font-size: var(--theme-fs-hero);
@@ -1429,18 +1426,10 @@
   letter-spacing: -0.02em;
 }
 
-/* Variante Depression: „monster“ 231 px rechts, 67 px tiefer */
-.monster-characteristic--depression .monster-characteristic__monster {
-  top: 67px;
-  left: 231px;
-}
-
 .monster-characteristic__text {
   display: flex;
   flex-direction: column;
   gap: 50px;
-  max-width: 520px;
-  margin-top: 26px;
 }
 
 .monster-characteristic__text p {
@@ -1460,21 +1449,73 @@
   line-height: var(--theme-lh-heading);
 }
 
-/* Illustration: 857 × 763, rechtsbündig in einer 870 px breiten Spalte */
+/* Illustration: rechts, Breite der Spalte und Bildgröße je Variante */
 .monster-characteristic__illustration {
   display: flex;
-  flex: 0 0 870px;
+  flex: 0 0 auto;
   justify-content: flex-end;
-  height: 775px;
   margin: 0;
 }
 
 .monster-characteristic__image {
   display: block;
-  width: 857px;
-  height: 763px;
   max-width: none;
   object-fit: contain;
+}
+
+/* Variante Depression (Node 5213:385): 950 hoch, Inhalt oben, Bild 857 × 763 rechtsbündig in 870er Spalte */
+.monster-characteristic--depression {
+  align-items: flex-start;
+  min-height: 950px;
+}
+
+.monster-characteristic--depression .monster-characteristic__title {
+  width: 520px;
+  height: 153px;
+}
+
+.monster-characteristic--depression .monster-characteristic__monster {
+  top: 67px;
+  left: 231px;
+}
+
+.monster-characteristic--depression .monster-characteristic__text {
+  margin-top: 26px;
+}
+
+.monster-characteristic--depression .monster-characteristic__illustration {
+  width: 870px;
+  height: 775px;
+}
+
+.monster-characteristic--depression .monster-characteristic__image {
+  width: 857px;
+  height: 763px;
+}
+
+/* Variante Anxiety (Node 5485:1174): 926 hoch, Inhalt vertikal mittig, Bild 843 × 736 */
+.monster-characteristic--anxiety {
+  align-items: center;
+  min-height: 926px;
+}
+
+.monster-characteristic--anxiety .monster-characteristic__title {
+  width: 377px;
+  height: 154px;
+}
+
+.monster-characteristic--anxiety .monster-characteristic__monster {
+  top: 68px;
+  left: 88px;
+}
+
+.monster-characteristic--anxiety .monster-characteristic__text {
+  margin-top: 50px;
+}
+
+.monster-characteristic--anxiety .monster-characteristic__image {
+  width: 843px;
+  height: 736px;
 }
 
 /*** Monster Profile ***/
@@ -1484,13 +1525,25 @@
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 641px;
   background-color: var(--theme-color-secondary);
 }
 
 .monster-profile__inner {
   flex: 1 1 auto;
-  padding: 0 400px 86px 50px; /* Figma: unten 100 px, die Box ragt aber 14 px in diesen Abstand */
+  padding: 0 400px 100px 50px;
+}
+
+/* Varianten: Höhe je Monster; bei Depression ragt die Box in Figma 14 px in den unteren Abstand */
+.monster-profile--depression {
+  min-height: 641px;
+}
+
+.monster-profile--depression .monster-profile__inner {
+  padding-bottom: 86px;
+}
+
+.monster-profile--anxiety {
+  min-height: 647px;
 }
 
 .monster-profile__title {
