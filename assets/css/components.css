@@ -1280,6 +1280,98 @@
   }
 }
 
+/*** Village (Characters-Seite) ***/
+/* Design: Figma „desktop - village (final)“ (Node 5213:332)
+   Bereich 1440 × 3495, alle Positionen in % davon, damit das Dorf mit der Fensterbreite skaliert */
+
+.monster-village {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 3495;
+  overflow: hidden;
+  background-color: var(--theme-color-accent-2);
+}
+
+/* Hintergrund 1440 × 3431, oben bündig, Ausschnitt wie in Figma */
+.monster-village__background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 98.1688%;
+  overflow: hidden;
+}
+
+.monster-village__background-img {
+  position: absolute;
+  top: -0.32%;
+  left: -0.01%;
+  width: 100.02%;
+  max-width: none;
+  height: 100.32%;
+}
+
+.monster-village__intro {
+  position: absolute;
+  z-index: 2;
+  top: 6.2661%;
+  left: 2.0139%;
+  width: 19.0972%;
+  color: var(--theme-color-text);
+  font-family: var(--theme-font-body);
+  font-size: var(--theme-fs-body);
+  line-height: var(--theme-lh-body);
+}
+
+.monster-village__intro p {
+  margin: 0;
+}
+
+/* Häuser: der Link ist die Klickfläche aus Figma, die Bilder ragen darüber hinaus */
+.monster-village__house {
+  position: absolute;
+  z-index: 1;
+  display: block;
+}
+
+.monster-village__house:focus-visible {
+  outline: 3px solid var(--theme-color-highlight);
+  outline-offset: 4px;
+}
+
+.monster-village__house--1 { top: 1.3162%;  left: 54.2604%; width: 41.5851%; height: 17.4685%; }
+.monster-village__house--2 { top: 16.7668%; left: 6.2031%;  width: 42.7403%; height: 20%; }
+.monster-village__house--3 { top: 38.3405%; left: 47.7846%; width: 50.9884%; height: 17.7969%; }
+.monster-village__house--4 { top: 66.0658%; left: 3.4083%;  width: 43.8991%; height: 19.7711%; }
+
+.monster-village__house-img {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+.monster-village__house--1 .monster-village__house-img { top: -6.559%;   left: -5.9479%; width: 113.9%;    height: 116.8886%; }
+.monster-village__house--2 .monster-village__house-img { top: -3.6092%;  left: -9.9758%; width: 118.1145%; height: 107.4122%; }
+.monster-village__house--3 .monster-village__house-img { top: -12.1383%; left: -3.6112%; width: 107.2224%; height: 123.955%; }
+.monster-village__house--4 .monster-village__house-img { top: -6.2229%;  left: -9.6774%; width: 119.3549%; height: 112.4457%; }
+
+/* Hover: Monster vor der Tür einblenden (Figma: Dissolve, 0,5 s, ease-in) */
+.monster-village__house-img--hover {
+  opacity: 0;
+  transition: opacity 0.5s ease-in;
+}
+
+.monster-village__house:hover .monster-village__house-img--hover,
+.monster-village__house:focus-visible .monster-village__house-img--hover {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .monster-village__house-img--hover {
+    transition: none;
+  }
+}
+
 /* Characteristic — Depression */
 .section.characteristic_depression {
   width: 100vw;

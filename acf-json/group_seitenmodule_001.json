@@ -804,8 +804,8 @@
                             "label": "village introduction text",
                             "name": "village_introduction_text",
                             "aria-label": "",
-                            "type": "text",
-                            "instructions": "",
+                            "type": "textarea",
+                            "instructions": "Absätze durch eine Leerzeile trennen.",
                             "required": 0,
                             "conditional_logic": 0,
                             "wrapper": {
@@ -816,9 +816,141 @@
                             "default_value": "",
                             "maxlength": "",
                             "allow_in_bindings": 0,
+                            "rows": 4,
                             "placeholder": "",
-                            "prepend": "",
-                            "append": ""
+                            "new_lines": "wpautop",
+                            "acfe_textarea_code": 0
+                        },
+                        {
+                            "key": "field_6b2c1a0e5d101",
+                            "label": "houses",
+                            "name": "houses",
+                            "aria-label": "",
+                            "type": "repeater",
+                            "instructions": "Reihenfolge = Position im Dorf (Haus 1–4 wie in Figma).",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "layout": "block",
+                            "min": 0,
+                            "max": 4,
+                            "rows_per_page": 20,
+                            "button_label": "Haus hinzufügen",
+                            "collapsed": "",
+                            "acfe_repeater_stylised_button": 0,
+                            "sub_fields": [
+                                {
+                                    "key": "field_6b2c1a0e5d102",
+                                    "label": "house image",
+                                    "name": "house_image",
+                                    "aria-label": "",
+                                    "type": "image",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "50",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "uploader": "",
+                                    "return_format": "array",
+                                    "library": "all",
+                                    "acfe_thumbnail": 0,
+                                    "min_width": "",
+                                    "min_height": "",
+                                    "min_size": "",
+                                    "max_width": "",
+                                    "max_height": "",
+                                    "max_size": "",
+                                    "mime_types": "",
+                                    "allow_in_bindings": 0,
+                                    "preview_size": "medium",
+                                    "parent_repeater": "field_6b2c1a0e5d101"
+                                },
+                                {
+                                    "key": "field_6b2c1a0e5d103",
+                                    "label": "house image hover (mit Monster)",
+                                    "name": "house_image_hover",
+                                    "aria-label": "",
+                                    "type": "image",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "50",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "uploader": "",
+                                    "return_format": "array",
+                                    "library": "all",
+                                    "acfe_thumbnail": 0,
+                                    "min_width": "",
+                                    "min_height": "",
+                                    "min_size": "",
+                                    "max_width": "",
+                                    "max_height": "",
+                                    "max_size": "",
+                                    "mime_types": "",
+                                    "allow_in_bindings": 0,
+                                    "preview_size": "medium",
+                                    "parent_repeater": "field_6b2c1a0e5d101"
+                                },
+                                {
+                                    "key": "field_6b2c1a0e5d104",
+                                    "label": "monster page",
+                                    "name": "monster_page",
+                                    "aria-label": "",
+                                    "type": "page_link",
+                                    "instructions": "",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "50",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "post_type": [
+                                        "page"
+                                    ],
+                                    "post_status": [
+                                        "publish"
+                                    ],
+                                    "taxonomy": "",
+                                    "allow_archives": 0,
+                                    "multiple": 0,
+                                    "allow_null": 1,
+                                    "allow_in_bindings": 0,
+                                    "parent_repeater": "field_6b2c1a0e5d101"
+                                },
+                                {
+                                    "key": "field_6b2c1a0e5d105",
+                                    "label": "monster name",
+                                    "name": "monster_name",
+                                    "aria-label": "",
+                                    "type": "text",
+                                    "instructions": "Für den Linktext, z. B. „depression“.",
+                                    "required": 0,
+                                    "conditional_logic": 0,
+                                    "wrapper": {
+                                        "width": "50",
+                                        "class": "",
+                                        "id": ""
+                                    },
+                                    "default_value": "",
+                                    "maxlength": "",
+                                    "allow_in_bindings": 0,
+                                    "placeholder": "",
+                                    "prepend": "",
+                                    "append": "",
+                                    "parent_repeater": "field_6b2c1a0e5d101"
+                                }
+                            ]
                         }
                     ],
                     "min": "",
@@ -2460,5 +2592,5 @@
             "json"
         ]
     },
-    "modified": 1797174748
+    "modified": 1797174848
 }
